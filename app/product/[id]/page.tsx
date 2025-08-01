@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import { useParams } from 'next/navigation';
 import Loader from '@/components/Loader';
+import { useEffect as useClientEffect } from 'react';
 
 export default function ProductPage() {
   const params = useParams();
@@ -21,6 +22,12 @@ export default function ProductPage() {
       fetchProduct();
     }
   }, [productId]);
+
+  useClientEffect(() => {
+    if (product?.marketing_name) {
+      document.title = product.marketing_name;
+    }
+  }, [product?.marketing_name]);
 
   const fetchProduct = async () => {
     try {
@@ -48,15 +55,6 @@ export default function ProductPage() {
   return (
     <div className="min-h-screen bg-white">
       <main className="px-4 py-8">
-        <Link 
-          href="/"
-          className="inline-flex items-center text-red-600 hover:text-red-700 mb-8"
-        >
-          <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-          </svg>
-          Back to Menu
-        </Link>
         
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
           <div className="flex justify-center lg:col-span-2">
