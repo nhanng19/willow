@@ -1,11 +1,11 @@
 'use client';
 
-import { AWS_S3_BUCKET_URL } from '@/constants';
+import { CATEGORY_ORDER, FEATURED_FAVORITES } from '@/constants';
 import { Product } from '@/types';
-import Image from 'next/image';
-import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import Loader from '@/components/Loader';
+import ProductGrid from '@/components/ProductGrid';
+import CategorySidebar from '@/components/CategorySidebar';
 
 export default function Home() {
   const [products, setProducts] = useState<Product[]>([]);
@@ -32,56 +32,64 @@ export default function Home() {
     }
   };
 
+  const groupedProducts = products.reduce((acc, product) => {
+    const category = product.category.replace('&amp;', '&');
+    if (!acc[category]) {
+      acc[category] = [];
+    }
+    acc[category].push(product);
+    return acc;
+  }, {} as Record<string, Product[]>);
+
   if (loading) {
     return <Loader />;
   }
 
-  if (error) {
-    return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <div className="text-center">
-          <p className="text-red-600 text-lg">{error}</p>
-          <button 
-            onClick={fetchProducts}
-            className="mt-4 px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700"
-          >
-            Try Again
-          </button>
-        </div>
-      </div>
-    );
-  }
-
   return (
     <div className="min-h-screen bg-white">
-      <main className="px-4 py-8">
+      <section className="max-w-7xl mx-auto px-4 py-8">
+        <div className="grid grid-cols-12 gap-8">
+          <CategorySidebar selectedCategory="Featured Favorites" />
+
+          <main className="col-span-9">
+            <div className="mb-6 text-center">
+              <h2 className="text-3xl font-bold text-gray-900">Featured Favorites</h2>
+            </div>
+            
+            <ProductGrid 
+              products={FEATURED_FAVORITES} 
+              emptyMessage="No featured favorites available"
+            />
+          </main>
+        </div>
+      </section>
+
+      <section className="px-4 py-8 max-w-7xl mx-auto menu-categories">
         {products.length === 0 ? (
           <div className="text-center py-12">
             <p className="text-gray-600 text-lg">No menu items available</p>
           </div>
         ) : (
-          <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 ">
-            {products.map((product) => (
-              <li key={product._id} className=" mt-[40px]">
-                <Link href={`/product/${product.id}`} className="block hover:opacity-80 transition-opacity text-center flex flex-col items-center">
-                  <div className="">
-                    <Image
-                      src={`${AWS_S3_BUCKET_URL}/${product.id}.webp`}
-                      width={178}
-                      height={178}
-                      alt={product.name}
-                      className="w-[178px] h-[178px] rounded-lg"
-                    />
-                  </div>
-                  <h3 className="text-gray-900 text-xl tracking-tight mt-5 leading-6">
-                    {product.marketing_name}
-                  </h3>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <div className="space-y-12">
+            {CATEGORY_ORDER.slice(1).map((category) => {
+              const categoryProducts = groupedProducts[category];
+              if (!categoryProducts || categoryProducts.length === 0) return null;
+              
+              return (
+                <section key={category} className="space-y-6">
+                  <h2 className="text-center font-bold text-gray-900 leading-[40px] mt-[50px] text-[36px]">
+                    {category}
+                  </h2>
+                  <ProductGrid 
+                    products={categoryProducts} 
+                    emptyMessage={`No ${category.toLowerCase()} items available`}
+                  />
+                </section>
+              );
+            })}
+          </div>
         )}
-      </main>
+      </section>
     </div>
   );
 }
