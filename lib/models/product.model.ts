@@ -12,6 +12,7 @@ const productSchema = new mongoose.Schema({
   short_name: { type: String, required: true, unique: true },
   time_of_day: { type: String, default: "" },
   type: { type: String, required: true },
+  isAvailable: { type: Boolean, default: true },
 });
 
 const Product = mongoose.models.Product || mongoose.model("Product", productSchema);

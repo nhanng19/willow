@@ -1,20 +1,11 @@
 'use client';
 
 import { AWS_S3_BUCKET_URL } from '@/constants';
+import { Product } from '@/types';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
-
-interface Product {
-  _id: string;
-  id: number;
-  name: string;
-  marketing_name: string;
-  description: string;
-  short_name: string;
-  time_of_day: string;
-  type: string;
-}
+import Loader from '@/components/Loader';
 
 export default function Home() {
   const [products, setProducts] = useState<Product[]>([]);
@@ -42,14 +33,7 @@ export default function Home() {
   };
 
   if (loading) {
-    return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-red-600 mx-auto"></div>
-          <p className="mt-4 text-gray-600">Loading menu...</p>
-        </div>
-      </div>
-    );
+    return <Loader />;
   }
 
   if (error) {
@@ -70,7 +54,7 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-white">
-      <main className="max-w-[1170px] mx-auto px-4 py-8">
+      <main className="px-4 py-8">
         {products.length === 0 ? (
           <div className="text-center py-12">
             <p className="text-gray-600 text-lg">No menu items available</p>
