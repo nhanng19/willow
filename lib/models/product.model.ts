@@ -9,7 +9,7 @@ const productSchema = new mongoose.Schema({
   additional_ingredient_statement: { type: String, default: "" },
   category: { type: String, required: true },
   error: { type: String, default: "" },
-  keywords: { type: String, default: "" }, // Changed from array to string to match your document
+  keywords: { type: String, default: "" },
   menu_item_no: { type: Number, required: true },
   short_name: { type: String, required: true, unique: true },
   time_of_day: { type: String, default: "" },

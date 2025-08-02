@@ -1,5 +1,17 @@
 export * from "./errors";
 
+export interface Nutrient {
+  _id?: string;
+  product_id: number;
+  name: string;
+  value: number;
+  unit: string;
+  hundred_g_per_product: number;
+  recommended_daily_value: string;
+  createdAt?: Date;
+  updatedAt?: Date;
+}
+
 export interface Product {
   _id?: string;
   id: number;
@@ -16,4 +28,5 @@ export interface Product {
   isAvailable?: boolean;
   category: string;
   error?: string;
+  nutrients?: Nutrient[];
 }

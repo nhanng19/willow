@@ -1,5 +1,5 @@
-import { CATEGORY_ORDER, CATEGORY_IMAGES } from '@/constants';
-import Link from 'next/link';
+import { CATEGORY_ORDER } from '@/constants';
+import CategoryLink from './CategoryLink';
 
 interface CategorySidebarProps {
   selectedCategory?: string;
@@ -18,54 +18,26 @@ export default function CategorySidebar({
   return (
     <aside className="col-span-3">
       <nav aria-label="full menu">
-        <h1 className="text-2xl font-bold mb-6">
-          <Link href="/" className="hover:text-red-600">McDonald's Menu</Link>
-        </h1>
-        
         {showFeaturedFavorites && (
-          <ul className="mb-6">
+          <ul className="border border-[#adadad] rounded shadow-[0_1.5px_1.5px_0_rgba(41,41,41,0.08)] min-h-[4.875rem] mb-[27px] lg:block lg:mb-[30px]">
             <li>
-              <Link
+              <CategoryLink
+                category="Featured Favorites"
                 href="/"
-                className={`cursor-pointer w-full text-left p-3 rounded transition-colors block ${
-                  selectedCategory === 'Featured Favorites' || !selectedCategory
-                    ? 'border-l-4 border-red-500 font-bold'
-                    : ''
-                }`}
-              >
-                <div className="flex items-center">
-                  <img 
-                    src={CATEGORY_IMAGES['Featured Favorites']} 
-                    alt="Featured Favorites" 
-                    className="w-12 h-12 rounded mr-3"
-                  />
-                  <span className="font-inherit">Featured Favorites</span>
-                </div>
-              </Link>
+                isSelected={selectedCategory === 'Featured Favorites' || !selectedCategory}
+              />
             </li>
           </ul>
         )}
 
-        <ul className="space-y-2">
+        <ul className="border border-[#adadad] rounded shadow-[0_1.5px_1.5px_0_rgba(41,41,41,0.08)] min-h-[4.875rem] m-0 p-0">
           {CATEGORY_ORDER.slice(1).map((category) => (
             <li key={category}>
-              <Link
+              <CategoryLink
+                category={category}
                 href={`/category/${categoryToSlug(category)}`}
-                className={`cursor-pointer w-full text-left p-3 rounded transition-colors block ${
-                  selectedCategory === category 
-                    ? 'border-l-4 border-red-500 font-bold' 
-                    : ''
-                }`}
-              >
-                <div className="flex items-center">
-                  <img 
-                    src={CATEGORY_IMAGES[category]} 
-                    alt={category} 
-                    className="w-12 h-12 rounded mr-3"
-                  />
-                  <span className="font-inherit">{category}</span>
-                </div>
-              </Link>
+                isSelected={selectedCategory === category}
+              />
             </li>
           ))}
         </ul>
