@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import DisclaimerFooter from "@/components/DisclaimerFooter";
+import QueryProvider from "@/providers/QueryProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -25,18 +27,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <>
-      <html lang="en">
-        <body
-          className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-        >
+    <html lang="en">
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        suppressHydrationWarning={true}
+      >
+        <QueryProvider>
           <Header />
           <div className="max-w-[1170px] mx-auto">
             {children}
-            <Footer />
+          <DisclaimerFooter /> 
+          <Footer />
           </div>
-        </body>
-      </html>
-    </>
+        </QueryProvider>
+      </body>
+    </html>
   );
 }

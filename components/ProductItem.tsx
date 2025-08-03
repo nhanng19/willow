@@ -12,7 +12,7 @@ export default function ProductItem({ product }: ProductItemProps) {
     <li className="w-full flex-[0_0_50%] text-center list-none lg:flex-[0_0_25%] lg:max-w-[33%] mt-[50px] mb-[40px] lg:max-h-[380px]">
       <Link 
         href={`/product/${product.id}`} 
-        className="block hover:opacity-80 transition-opacity flex flex-col items-center"
+        className="hover:opacity-80 transition-opacity flex flex-col items-center"
       >
         <div>
           <Image

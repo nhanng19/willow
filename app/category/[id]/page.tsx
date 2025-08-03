@@ -2,7 +2,6 @@
 
 import { CATEGORY_ORDER, CATEGORY_MAPPING } from '@/constants';
 import { Product } from '@/types';
-import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import { useParams } from 'next/navigation';
 import Loader from '@/components/Loader';
@@ -54,18 +53,15 @@ export default function CategoryPage() {
   }
 
   return (
-    <div className="min-h-screen bg-white">
-      <section className="max-w-7xl mx-auto px-4 py-8">
+    <div className="min-h-screen bg-white pt-[75pt]">
+      <section className="max-w-7xl mx-auto">
         <div className="grid grid-cols-12 gap-8">
           <CategorySidebar selectedCategory={selectedCategory} />
 
           <main className="col-span-9">
-            <div className="mb-6 text-center">
-              <h2 className="text-3xl font-bold text-gray-900">{selectedCategory}</h2>
-            </div>
-            
             <ProductGrid 
               products={products} 
+              header={selectedCategory}
               emptyMessage={`No items available in ${selectedCategory}`}
             />
           </main>
