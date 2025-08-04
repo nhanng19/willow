@@ -4,7 +4,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import DisclaimerFooter from "@/components/DisclaimerFooter";
 import QueryProvider from "@/providers/QueryProvider";
-
+import { Analytics } from "@vercel/analytics/react";
 
 export const metadata: Metadata = {
   title: "McDonald's Menu: Our Full McDonald's Food Menu | McDonald's",
@@ -80,6 +80,7 @@ export default function RootLayout({
           <Footer />
           </div>
         </QueryProvider>
+        <Analytics />
       </body>
     </html>
   );
