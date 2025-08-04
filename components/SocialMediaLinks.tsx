@@ -11,7 +11,7 @@ interface SocialMediaLinksProps {
 
 const SocialMediaLinks = ({ socialLinks }: SocialMediaLinksProps) => {
   return (
-    <div className="flex flex-wrap gap-4">
+    <div className="flex flex-wrap gap-4 items-center justify-center w-full lg:w-auto">
       {socialLinks.map((social) => (
         <div
           key={social.name}

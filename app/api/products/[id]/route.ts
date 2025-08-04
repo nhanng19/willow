@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getProductById } from '@/lib/actions/product.actions';
-import { NotFoundError } from '@/types/errors';
 
 export async function GET(
   request: NextRequest,
@@ -16,13 +15,12 @@ export async function GET(
       );
     }
 
-    // Create response with aggressive caching for individual products
     const response = NextResponse.json(product);
     
-    // Cache for 10 minutes on client, 24 hours on CDN (products rarely change)
+    // Cache for 10 minutes on client, 24 hours on CDN
     response.headers.set('Cache-Control', 'public, s-maxage=86400, stale-while-revalidate=600');
     
-    // Add ETag for conditional requests
+    // ETAg
     const etag = `"product-${params.id}-${product._id}"`;
     response.headers.set('ETag', etag);
     

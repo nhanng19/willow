@@ -16,7 +16,6 @@ export async function getProductById(id: string): Promise<ProductType | null> {
     if (!product) {
       return null;
     }
-
     const nutrients = await getNutrientsByProductId(product.id);
 
     return {
@@ -46,10 +45,4 @@ export async function getProductById(id: string): Promise<ProductType | null> {
 export async function getProductsByCategory(category: string) {
   await connectToDB();
   return Product.find({ category: category }).sort({ menu_item_no: 1 });
-}
-
-export async function getAllCategories() {
-  await connectToDB();
-  const categories = await Product.distinct('category');
-  return categories.map(cat => cat.replace(/&amp;/g, '&'));
 }

@@ -1,11 +1,18 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Product } from '@/types';
+import { CATEGORY_MAPPING } from '@/constants';
 
 export const QUERY_KEYS = {
   products: ['products'],
   product: (id: string) => ['product', id],
   categories: ['categories'],
 } as const;
+
+
+const CACHE_TIME = {
+  staleTime: 10 * 60 * 1000,
+  gcTime: 30 * 60 * 1000,
+}
 
 export const useProducts = () => {
   return useQuery({
@@ -17,8 +24,7 @@ export const useProducts = () => {
       }
       return response.json();
     },
-    staleTime: 10 * 60 * 1000, // 10 minutes
-    gcTime: 30 * 60 * 1000, // 30 minutes in cache
+    ...CACHE_TIME
   });
 };
 
@@ -35,36 +41,23 @@ export const useProduct = (id: string) => {
       }
       return response.json();
     },
-    staleTime: 15 * 60 * 1000, // 15 minutes 
-    gcTime: 60 * 60 * 1000, // 1 hour in cache
-    enabled: !!id, // Only run query if id exists
+    ...CACHE_TIME,
+    enabled: !!id,
   });
 };
 
-export const usePrefetchProducts = () => {
-  const queryClient = useQueryClient();
-  
-  return () => {
-    queryClient.prefetchQuery({
-      queryKey: QUERY_KEYS.products,
-      queryFn: async (): Promise<Product[]> => {
-        const response = await fetch('/api/products');
-        if (!response.ok) {
-          throw new Error('Failed to fetch products');
-        }
-        return response.json();
-      },
-      staleTime: 10 * 60 * 1000,
-    });
-  };
-};
-
-export const useInvalidateQueries = () => {
-  const queryClient = useQueryClient();
-  
-  return {
-    invalidateProducts: () => queryClient.invalidateQueries({ queryKey: QUERY_KEYS.products }),
-    invalidateProduct: (id: string) => queryClient.invalidateQueries({ queryKey: QUERY_KEYS.product(id) }),
-    invalidateAll: () => queryClient.invalidateQueries(),
-  };
+export const useCategoryProducts = (category: string) => {
+  return useQuery({
+    queryKey: ['categoryProducts', category],
+    queryFn: async (): Promise<Product[]> => {
+      const dbCategory = CATEGORY_MAPPING[category as keyof typeof CATEGORY_MAPPING] || category;
+      const response = await fetch(`/api/categories/${encodeURIComponent(dbCategory)}`);
+      if (!response.ok) {
+        throw new Error('Failed to fetch category products');
+      }
+      return response.json();
+    },
+    ...CACHE_TIME,
+    enabled: !!category,
+  });
 };

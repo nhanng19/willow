@@ -16,14 +16,29 @@ export const SearchIcon = () => (
 );
 
 export const LocationIcon = () => (
-  <svg className="w-4 h-4 mr-1" fill="none" viewBox="0 0 24 24">
+  <svg className="w-4 h-4 mr-1" fill="#dc2626" viewBox="0 0 384 512">
+    <path d="M215.7 499.2C267 435 384 279.4 384 192C384 86 298 0 192 0S0 86 0 192c0 87.4 117 243 168.3 307.2c12.3 15.3 35.1 15.3 47.4 0zM192 128a64 64 0 1 1 0 128 64 64 0 1 1 0-128z"/>
+  </svg>
+);
+
+export const CloseIcon = () => (
+  <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+  </svg>
+);
+
+export const HamburgerIcon = ({ isOpen }: { isOpen: boolean }) => (
+  <svg 
+    className={`w-6 h-6 transition-transform duration-300 ${isOpen ? 'rotate-90' : ''}`}
+    fill="none" 
+    stroke="currentColor" 
+    viewBox="0 0 24 24"
+  >
     <path 
       strokeLinecap="round" 
       strokeLinejoin="round" 
       strokeWidth={2} 
-      stroke="#dc2626" 
-      d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" 
+      d={isOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"} 
     />
-    <circle cx="12" cy="10" r="2" fill="dc2626" stroke="#dc2626" strokeWidth="1.5" />
   </svg>
 );

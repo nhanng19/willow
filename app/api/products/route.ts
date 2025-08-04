@@ -5,7 +5,6 @@ export async function GET(request: NextRequest) {
   try {
     const products = await getAllProducts();
     
-    // Create response with caching headers
     const response = NextResponse.json(products);
     
     // Cache for 5 minutes on client, 1 hour on CDN

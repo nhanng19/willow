@@ -3,17 +3,17 @@ import Image from 'next/image';
 
 const HeaderLogo = () => {
   return (
-    <div className="w-[108px] col-start-1 row-start-1 row-span-2 h-[108px] flex items-center mt-[3px] mb-[4px]">
+    <div className="lg:w-[108px] lg:col-start-1 lg:row-start-1 lg:row-span-2 lg:h-[108px] flex items-center lg:mt-[3px] lg:mb-[4px]">
       <Link href="/" className="block">
         <Image
-          src="/images/logos/arches-logo_108x108.jpg"
+          src="https://www.mcdonalds.com/content/dam/sites/usa/nfl/icons/arches-logo_108x108.jpg"
           alt="McDonald's Home"
           width={108}
           height={108}
+          className="lg:w-[108px] lg:h-[108px] w-[3pc] h-[3pc]]"
         />
       </Link>
     </div>
   );
 };
-
 export default HeaderLogo;

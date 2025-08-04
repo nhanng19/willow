@@ -17,23 +17,23 @@ interface AppStoreButtonsProps {
 
 const AppStoreButtons = ({ appStoreLinks }: AppStoreButtonsProps) => {
   return (
-    <div className="flex flex-col sm:flex-row gap-4">
+    <div className="flex flex-col gap-4 flex-row justify-center items-center w-full lg:w-auto">
       <div className="hover:opacity-75 transition-opacity cursor-pointer">
         <Image
           src={appStoreLinks.ios.image}
           alt={appStoreLinks.ios.alt}
-          width={154}
+          width={155}
           height={46}
-          className="h-12 w-auto"
+          className="h--auto w-[155px]"
         />
       </div>
       <div className="hover:opacity-75 transition-opacity cursor-pointer">
         <Image
           src={appStoreLinks.android.image}
           alt={appStoreLinks.android.alt}
-          width={154}
+          width={155}
           height={46}
-          className="h-12 w-auto"
+          className="h-auto w-[155px]"
         />
       </div>
     </div>

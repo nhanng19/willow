@@ -29,7 +29,7 @@ export default function Home() {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-white pt-[75pt]">
+      <div className="min-h-screen bg-white pt-[50px] lg:pt-[75pt]">
         <div className="max-w-7xl mx-auto text-center py-12">
           <p className="text-red-600 text-lg">Failed to load menu. Please try again.</p>
         </div>
@@ -38,20 +38,21 @@ export default function Home() {
   }
 
   return (
-    <div className="min-h-screen bg-white pt-[75pt]">
-      <section className="max-w-7xl mx-auto ">
-        <div className="grid grid-cols-12 gap-8">
-          <CategorySidebar selectedCategory="Featured Favorites" />
-
-          <main className="col-span-9">
-            <ProductGrid 
-              products={FEATURED_FAVORITES} 
-              header="Featured Favorites"
-              emptyMessage="No featured favorites available"
-            />
-          </main>
-        </div>
-      </section>
+  <div className="min-h-screen bg-white pt-[50px] lg:pt-[75pt]">
+    <section className="max-w-7xl mx-auto">
+      <div className="grid grid-cols-12 gap-8">
+        <CategorySidebar selectedCategory="Featured Favorites" />
+        
+        <main className="col-span-12 lg:col-span-9">
+          <ProductGrid 
+            products={FEATURED_FAVORITES} 
+            header="Featured Favorites"
+            emptyMessage="No featured favorites available"
+            columns={3}
+          />
+        </main>
+      </div>
+    </section>
 
       <section className=" max-w-7xl mx-auto menu-categories">
         {products.length === 0 ? (

@@ -23,13 +23,13 @@ const FooterNavigation = ({ sections }: FooterNavigationProps) => {
         <ul className="grid grid-cols-4 gap-8">
           {sections.map((section) => (
             <li key={section.id} className="space-y-4">
-              <h2 className="text-lg font-semibold text-gray-900">
+              <h2 className="font-semibold">
                 {section.title}
               </h2>
-              <ul className="space-y-2">
+              <ul className="space-y-1">
                 {section.links.map((link, index) => (
                   <li key={index}>
-                    <span className="text-sm text-gray-600 hover:text-gray-900 transition-colors cursor-pointer">
+                    <span className="cursor-pointer">
                       {link.title}
                     </span>
                   </li>
@@ -41,7 +41,7 @@ const FooterNavigation = ({ sections }: FooterNavigationProps) => {
       </nav>
 
       <nav className="lg:hidden" aria-label="McDonald's footer links">
-        <div className="space-y-2">
+        <div className="">
           {sections.map((section) => (
             <AccordionItem
               key={section.id}

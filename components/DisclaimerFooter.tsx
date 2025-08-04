@@ -1,6 +1,6 @@
 export default function DisclaimerFooter() {
   return (
-      <footer className="pt-[75pt] text-[11px] leading-[1pc] font-normal">
+      <footer className="pt-[50px] lg:pt-[75pt] text-[11px] leading-[1pc] font-normal lg:px-0 px-[9pt]">
         <div className="text-[11px] space-y-2">
           <div className="text-[11px]">
             <p>Important Note :</p>

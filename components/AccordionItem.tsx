@@ -16,7 +16,7 @@ const AccordionItem = ({ title, children, defaultOpen = false }: AccordionItemPr
     <div className="border-y border-gray-200">
       <h3>
         <button
-          className="antialiased overflow-visible appearance-none block bg-transparent m-0 w-full text-left outline-none cursor-pointer border border-transparent border-r-0 border-l-0 py-[24.5px] px-0 text-2xl text-black transition-colors"
+          className="antialiased overflow-visible appearance-none block bg-transparent m-0 w-full text-left outline-none cursor-pointer border border-transparent border-r-0 border-l-0 py-[24.5px] px-0 text-[20px] lg:text-2xl text-black transition-colors"
           onClick={toggleAccordion}
           aria-expanded={isOpen}
         >
@@ -37,7 +37,7 @@ const AccordionItem = ({ title, children, defaultOpen = false }: AccordionItemPr
         </button>
       </h3>
       {isOpen && (
-        <div className="px-6 pb-6">
+        <div className="lg:px-6 lg:pb-6">
           {children}
         </div>
       )}

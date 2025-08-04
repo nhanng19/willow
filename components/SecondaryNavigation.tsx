@@ -2,10 +2,10 @@ import { SECONDARY_NAV_LEFT, SECONDARY_NAV_RIGHT } from '@/constants';
 import { SearchIcon, LocationIcon } from './HeaderIcons';
 import Button from './Button';
 
-const   SecondaryNavigation = () => {
+const SecondaryNavigation = () => {
   return (
     <div className="col-span-3 flex items-center justify-between pr-[40px]">
-      <div className="flex items-center space-x-4">
+      <div className="flex items-center space-x-12">
         {SECONDARY_NAV_LEFT.map((item) => (
           <Button key={item.label} variant="default">
             {item.label}
@@ -13,7 +13,7 @@ const   SecondaryNavigation = () => {
         ))}
       </div>
 
-      <div className="col-start-2 row-start-1 col-span-2 flex items-center space-x-4">
+      <div className="col-start-2 row-start-1 col-span-2 flex items-center space-x-8">
         {SECONDARY_NAV_RIGHT.map((item) => (
           <Button 
             key={item.label} 
