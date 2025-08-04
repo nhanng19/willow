@@ -3,11 +3,11 @@ import { getProductsByCategory } from '@/lib/actions/product.actions';
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const awaitParams = await params;
-    const products = await getProductsByCategory(awaitParams.id);
+    const { id } = await params;
+    const products = await getProductsByCategory(id);
     return NextResponse.json(products);
   } catch (error) {
     console.error('Error fetching products by category:', error);
