@@ -1,6 +1,6 @@
 'use client';
 
-import { AWS_S3_BUCKET_URL } from '@/constants';
+import { CLOUDFRONT_CDN_URL} from '@/constants';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect } from 'react';
@@ -58,16 +58,17 @@ export default function ProductPage() {
   }
 
   return (
-    <div className="min-h-screen bg-white pt-[75pt]">
+    <div className="min-h-screen bg-white pt-[50px] lg:pt-[75pt]">
       <main className="max-w-[1170px]">
         <div className="grid grid-cols-1 lg:grid-cols-3 mb-12">
           <div className="lg:col-span-2">
             <Image
-              src={`${AWS_S3_BUCKET_URL}/${product.id}.webp`}
+              src={`${CLOUDFRONT_CDN_URL}/${product.id}.webp`}
               width={782}
               height={782}
               alt={product.name}
               className="w-full h-auto object-cover rounded-lg"
+              
             />
           </div>
 
@@ -90,9 +91,9 @@ export default function ProductPage() {
         </div>
       </main>
 
-      <div className="bg-[#f9f9f9] py-[75pt] w-full">
+      <div className="bg-[#f9f9f9] py-[50px] lg:py-[75pt] w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw]">
         <div className="px-4">
-          <h2 className="text-[36px] leading-[40px] font-[700] text-center mb-6">
+          <h2 className="text-[28px] lg:text-[36px] leading-[40px] font-[700] text-center mb-[13px] lg:mb-6">
             Nutritional Information
           </h2>
 
