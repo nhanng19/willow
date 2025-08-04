@@ -7,10 +7,6 @@ export const CATEGORIES = {
     dbName: 'Snack Wrap®',
     image: '/images/products/Snack Wrap.jpg'
   },
-  'Spicy McMuffin®': {
-    dbName: 'Spicy McMuffin®',
-    image: '/images/products/Spicy McMuffin.jpg'
-  },
   'McValue™': {
     dbName: 'McValue™',
     image: '/images/products/McValue.jpg'

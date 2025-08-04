@@ -31,10 +31,7 @@ export const MENU_DROPDOWN_ITEMS = [
     label: 'Snack Wrap®',
     category: 'Snack Wrap®',
   },
-  {
-    label: 'Spicy McMuffin®',
-    category: 'Spicy McMuffin®',
-  },
+
   {
     label: 'McValue™',
     category: 'McValue™',
