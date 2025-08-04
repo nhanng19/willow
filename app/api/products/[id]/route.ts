@@ -3,10 +3,11 @@ import { getProductById } from '@/lib/actions/product.actions';
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const product = await getProductById(params.id);
+    const { id } = await params;
+    const product = await getProductById(id);
     
     if (!product) {
       return NextResponse.json(
@@ -14,23 +15,8 @@ export async function GET(
         { status: 404 }
       );
     }
-
-    const response = NextResponse.json(product);
     
-    // Cache for 10 minutes on client, 24 hours on CDN
-    response.headers.set('Cache-Control', 'public, s-maxage=86400, stale-while-revalidate=600');
-    
-    // ETAg
-    const etag = `"product-${params.id}-${product._id}"`;
-    response.headers.set('ETag', etag);
-    
-    // Check if client has cached version
-    const ifNoneMatch = request.headers.get('if-none-match');
-    if (ifNoneMatch === etag) {
-      return new NextResponse(null, { status: 304 });
-    }
-
-    return response;
+    return NextResponse.json(product);
   } catch (error) {
     console.error('Error fetching product:', error);
     return NextResponse.json(
