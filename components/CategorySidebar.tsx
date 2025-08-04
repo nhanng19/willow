@@ -1,5 +1,6 @@
 import { CATEGORY_ORDER, CATEGORY_IMAGES } from '@/constants';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import CategoryLink from './CategoryLink';
 
@@ -18,11 +19,9 @@ export default function CategorySidebar({ selectedCategory }: CategorySidebarPro
 
   return (
     <>
-      {/* Desktop Sidebar - Always show with original styling */}
       <aside className="hidden lg:block col-span-3">
         <nav aria-label="full menu">
           
-          {/* Featured Favorites */}
           <ul className="mb-[13px] lg:mb-6 border border-[#adadad] rounded shadow-[0_1.5px_1.5px_0_rgba(41,41,41,0.08)] min-h-[4.875rem] mb-[27px] lg:block lg:mb-[30px]">
             <li>
               <CategoryLink
@@ -33,7 +32,6 @@ export default function CategorySidebar({ selectedCategory }: CategorySidebarPro
             </li>
           </ul>
 
-          {/* Other Categories */}
           <ul className="border border-[#adadad] rounded shadow-[0_1.5px_1.5px_0_rgba(41,41,41,0.08)] min-h-[4.875rem] mb-[27px] lg:block lg:mb-[30px]">
             {CATEGORY_ORDER.slice(4).map((category) => (
               <li key={category}>
@@ -48,21 +46,23 @@ export default function CategorySidebar({ selectedCategory }: CategorySidebarPro
         </nav>
       </aside>
 
-      {/* Mobile - Home Page: Show categories in grid */}
+      {/* Mobile */}
       {isHomePage && (
         <div className="lg:hidden col-span-12 mb-8">
           <h1 className="text-center leading-[40px] text-[28px] lg:text-[36px] font-bold">McDonald's Menu</h1>
           <ul className="flex flex-wrap w-full list-none m-0 p-0 mb-[75pt]">
-            {CATEGORY_ORDER.slice(1).map((category) => (
+            {CATEGORY_ORDER.slice(1).map((category, index) => (
               <li key={category} className="w-full flex-[0_0_50%] text-center list-none lg:flex-[0_0_25%] lg:max-w-[33%] mt-[40px] lg:mt-[50px] mb-[40px] lg:max-h-[380px]">
                 <Link
                   href={`/category/${categoryToSlug(category)}`}
                   className="hover:opacity-80 transition-opacity flex flex-col items-center"
                 >
-                  <div>
-                    <img 
-                      src={CATEGORY_IMAGES[category as keyof typeof CATEGORY_IMAGES]} 
-                      alt={category} 
+                  <div className="relative">
+                    <Image
+                      src={CATEGORY_IMAGES[category as keyof typeof CATEGORY_IMAGES]}
+                      alt={category}
+                      width={178}
+                      height={178}
                       className="w-[144px] h-[144px] lg:w-[178px] lg:h-[178px] rounded-lg"
                     />
                   </div>
