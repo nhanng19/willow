@@ -21,7 +21,7 @@ export const CATEGORIES = {
   },
   'Chicken & Fish Sandwiches': {
     dbName: 'Chicken &amp; Fish Sandwiches',
-    image: '/images/products/Chicken & Fish Sandwiches.jpg'
+    image: '/images/products/ChickenFishSandwiches.jpg'
   },
   'McNuggets®': {
     dbName: 'McNuggets®',
@@ -29,7 +29,7 @@ export const CATEGORIES = {
   },
   'Fries & Sides': {
     dbName: 'Fries &amp; Sides',
-    image: '/images/products/Fries & Sides.jpg'
+    image: '/images/products/FriesSides.jpg'
   },
   'Happy Meal®': {
     dbName: 'Happy Meal®',
@@ -37,7 +37,7 @@ export const CATEGORIES = {
   },
   'Sweets & Treats': {
     dbName: 'Sweets &amp; Treats',
-    image: '/images/products/Sweets & Treats.jpg'
+    image: '/images/products/SweetsTreats.jpg'
   },
   'McCafé® Coffees': {
     dbName: 'McCafé® Coffees',
