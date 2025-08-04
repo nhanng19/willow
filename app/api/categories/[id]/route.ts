@@ -6,9 +6,8 @@ export async function GET(
   { params }: { params: { id: string } }
 ) {
   try {
-    
-    const products = await getProductsByCategory(params.id);
-    
+    const awaitParams = await params;
+    const products = await getProductsByCategory(awaitParams.id);
     return NextResponse.json(products);
   } catch (error) {
     console.error('Error fetching products by category:', error);

@@ -1,6 +1,5 @@
 import mongoose from "mongoose";
-import { errorResponse } from "./utils";
-
+import { NextResponse } from "next/server";
 let isConnected = false;
 
 export const connectToDB = async () => {
@@ -12,6 +11,9 @@ export const connectToDB = async () => {
     isConnected = true;
     console.log("Connected to MongoDB");
   } catch (error) {
-    return errorResponse(error)
+      return NextResponse.json(
+        { message: "Internal Server Error" },
+        { status: 500 }
+      );
   }
 };

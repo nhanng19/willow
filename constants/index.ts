@@ -1,4 +1,4 @@
-export { AWS_S3_BUCKET_URL } from './aws';
+export { CLOUDFRONT_CDN_URL} from './aws';
 
 export { 
   CATEGORY_ORDER, 

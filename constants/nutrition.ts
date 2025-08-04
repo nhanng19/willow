@@ -13,11 +13,11 @@ export const NUTRIENT_SEARCH_TERMS = {
 };
 
 export const NUTRITION_DISPLAY_CONFIG = {
-  PRIMARY_FONT_SIZE: 'text-[36px]',
+  PRIMARY_FONT_SIZE: 'text-[28px] lg:text-[36px]',
   SECONDARY_FONT_SIZE: 'text-[1pc]',
   GRID_COLS_MOBILE: 'grid-cols-2',
   GRID_COLS_DESKTOP: 'md:grid-cols-4',
-  SECONDARY_GRID_COLS: 'grid-cols-3'
+  SECONDARY_GRID_COLS: 'lg:grid-cols-3'
 };
 
 export const DAILY_VALUE_CONFIG = {
