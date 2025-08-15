@@ -1,5 +1,5 @@
 import { PRIMARY_NAV_ITEMS } from '@/constants';
-import Button from './Button';
+import Button from '../UI/Button';
 import MenuDropdown from './MenuDropdown';
 import { ChevronIcon } from './HeaderIcons';
 

@@ -2,7 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { CATEGORY_ORDER, CATEGORY_IMAGES, SECONDARY_NAV_LEFT, SECONDARY_NAV_RIGHT, PRIMARY_NAV_ITEMS } from '@/constants';
 import { SearchIcon, LocationIcon, CloseIcon } from './HeaderIcons';
-import AccordionItem from './AccordionItem';
+import AccordionItem from '../UI/AccordionItem';
 import HeaderLogo from './HeaderLogo';
 
 interface MobileMenuProps {

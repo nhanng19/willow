@@ -1,6 +1,6 @@
 import { SECONDARY_NAV_LEFT, SECONDARY_NAV_RIGHT } from '@/constants';
 import { SearchIcon, LocationIcon } from './HeaderIcons';
-import Button from './Button';
+import Button from '../UI/Button';
 
 const SecondaryNavigation = () => {
   return (

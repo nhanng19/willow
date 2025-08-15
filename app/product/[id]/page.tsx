@@ -2,15 +2,15 @@
 
 import { CLOUDFRONT_CDN_URL} from '@/constants';
 import Image from 'next/image';
-import Link from 'next/link';
 import { useEffect } from 'react';
 import { useParams } from 'next/navigation';
-import Loader from '@/components/Loader';
-import AccordionItem from '@/components/AccordionItem';
-import NutritionSummary from '@/components/NutritionSummary';
-import AllergenInfo from '@/components/AllergenInfo';
+import Loader from '@/components/UI/Loader';
+import AccordionItem from '@/components/UI/AccordionItem';
+import NutritionSummary from '@/components/Nutrition/NutritionSummary';
+import AllergenInfo from '@/components/Nutrition/AllergenInfo';
 import { useProduct } from '@/hooks/useProducts';
-import Button from '@/components/Button';
+import Button from '@/components/UI/Button';
+import Error from '@/components/UI/Error';
 
 export default function ProductPage() {
   const params = useParams();
@@ -45,15 +45,10 @@ export default function ProductPage() {
 
   if (error || !product) {
     return (
-      <div className="min-h-screen bg-white flex items-center justify-center">
-        <div className="text-center">
-          <h1 className="text-2xl font-bold text-gray-900 mb-2">Product Not Found</h1>
-          <p className="text-gray-600 mb-4">{error?.message || 'Product not found'}</p>
-          <Link href="/" className="text-blue-600 hover:text-blue-800">
-            Return to Menu
-          </Link>
-        </div>
-      </div>
+      <Error
+        title="Product Not Found"
+        message="The product you are looking for does not exist or has been removed."
+      />
     );
   }
 

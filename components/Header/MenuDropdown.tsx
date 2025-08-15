@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { MENU_DROPDOWN_ITEMS, CATEGORY_ROUTE_MAP } from '@/constants';
 import MenuItemImage from './MenuItemImage';
-import Button from './Button';
+import Button from '../UI/Button';
 
 interface MenuDropdownProps {
   isOpen: boolean;

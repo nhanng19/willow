@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import AccordionItem from './AccordionItem';
+import AccordionItem from '../UI/AccordionItem';
 interface FooterLink {
   readonly title: string;
   readonly url?: string;
