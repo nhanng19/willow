@@ -3,11 +3,11 @@
 import { CATEGORY_ORDER, FEATURED_FAVORITES } from '@/constants';
 import { Product } from '@/types';
 import { useMemo } from 'react';
-import Loader from '@/components/Loader';
-import ProductGrid from '@/components/ProductGrid';
-import CategorySidebar from '@/components/CategorySidebar';
+import Loader from '@/components/UI/Loader';
+import ProductGrid from '@/components/Product/ProductGrid';
+import CategorySidebar from '@/components/Category/CategorySidebar';
 import { useProducts } from '@/hooks/useProducts';
-
+import Error from '@/components/UI/Error';
 export default function Home() {
   const { data: products = [], isLoading: loading, error } = useProducts();
 
@@ -29,11 +29,10 @@ export default function Home() {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-white pt-[50px] lg:pt-[75pt]">
-        <div className="max-w-7xl mx-auto text-center py-12">
-          <p className="text-red-600 text-lg">Failed to load menu. Please try again.</p>
-        </div>
-      </div>
+      <Error
+        title="Error Loading Menu"
+        message="Failed to load menu. Please try again."
+      />
     );
   }
 

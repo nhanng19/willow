@@ -1,13 +1,14 @@
 'use client';
 
 import { CATEGORY_ORDER } from '@/constants';
-import { useState, useEffect } from 'react';
+import { useEffect } from 'react';
 import { useParams } from 'next/navigation';
-import Loader from '@/components/Loader';
-import ProductGrid from '@/components/ProductGrid';
-import CategorySidebar from '@/components/CategorySidebar';
+import Loader from '@/components/UI/Loader';
+import ProductGrid from '@/components/Product/ProductGrid';
+import CategorySidebar from '@/components/Category/CategorySidebar';
 import Link from 'next/link';
 import { useCategoryProducts } from '@/hooks/useProducts';
+import Error from '@/components/UI/Error';
 
 export default function CategoryPage() {
   const params = useParams();
@@ -35,12 +36,10 @@ export default function CategoryPage() {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-white pt-[50px] lg:pt-[75pt] flex items-center justify-center">
-        <div className="text-center">
-          <h1 className="text-2xl font-bold text-gray-900 mb-4">Error Loading Category</h1>
-          <p className="text-gray-600">Failed to load category products. Please try again later.</p>
-        </div>
-      </div>
+      <Error
+        title="Error Loading Category"
+        message="Failed to load category products. Please try again later."
+      />
     );
   }
 

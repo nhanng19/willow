@@ -11,7 +11,6 @@ interface CategorySidebarProps {
 export default function CategorySidebar({ selectedCategory }: CategorySidebarProps) {
   const pathname = usePathname();
   const isHomePage = pathname === '/';
-  const isCategoryPage = pathname.startsWith('/category/');
 
   const categoryToSlug = (category: string) => {
     return category.toLowerCase().replace(/[®™&\s]/g, '-').replace(/--+/g, '-');
