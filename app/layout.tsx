@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
@@ -11,7 +11,6 @@ export const metadata: Metadata = {
   description: "Explore the full McDonald's menu with nutritional information, allergens, and ingredients. Find your favorites and order online.",
   keywords: ["McDonald's", "menu", "fast food", "burgers", "fries", "breakfast", "nutrition"],
   authors: [{ name: "McDonald's" }],
-  viewport: "width=device-width, initial-scale=1",
   robots: "index, follow",
   icons: {
     icon: [
@@ -28,6 +27,11 @@ export const metadata: Metadata = {
     ]
   },
   manifest: '/favicon/site.webmanifest',
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({
